@@ -771,10 +771,12 @@ For a generic construct, type inference uses the following information from its 
 
 - A list of type parameters `X₁...Xᵥ` and any constraints they have.
 - A list of parameter types `T₁...Tₓ`.
+- Optionally, a result type `T₀`, including whether the result is by-value or has a *ref_kind*.
 
 In addition, it uses the following information from the context where the generic construct is used:
 
 - A list of argument expressions `E₁...Eₓ`, each corresponding to one of the parameter types `T₁...Tₓ`.
+- Optionally, a target type `Tₑ` corresponding to the result type `T₀`, including whether the target is by-value or has a *ref_kind*.
 
 Type inference for a particular context specifies these inputs as applicable. Type inference, if it succeeds, produces a list of type arguments `A₁...Aᵥ`, each corresponding to one of the type parameters `X₁...Xᵥ`.
 
@@ -787,6 +789,11 @@ Type inference takes place in phases. Each phase will try to infer type argument
 #### 12.6.3.2 The first phase
 
 For each argument expression `Eᵢ`, an input type inference ([§12.6.3.7](expressions.md#12637-input-type-inferences)) is made from `Eᵢ` to the corresponding parameter type `Tᵢ`.
+
+Additionally, if both a result type `T₀` and a target type `Tₑ` are supplied:
+
+- If both are by-value, an *upper-bound inference* ([§12.6.3.12](expressions.md#126312-upper-bound-inferences)) is made from `Tₑ` to `T₀`.
+- If both have the same *ref_kind*, an *exact inference* ([§12.6.3.10](expressions.md#126310-exact-inferences)) is made from `Tₑ` to `T₀`.
 
 #### 12.6.3.3 The second phase
 
